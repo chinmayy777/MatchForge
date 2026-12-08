@@ -10,7 +10,7 @@ async function main() {
   const norm = Math.sqrt(vector.reduce((sum, value) => sum + value * value, 0));
   console.log('Local embedding test succeeded.');
   console.log(JSON.stringify({
-    model: process.env.EMBEDDING_MODEL ?? 'onnx-community/all-MiniLM-L6-v2-ONNX',
+    model: process.env.EMBEDDING_MODEL ?? 'Xenova/all-MiniLM-L6-v2',
     dimensions: vector.length,
     finiteValues: vector.every(Number.isFinite),
     l2Norm: Number(norm.toFixed(6)),
