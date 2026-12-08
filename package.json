@@ -1,0 +1,6 @@
+{
+  "name":"matchforge","private":true,"version":"0.1.0",
+  "workspaces":["apps/*"],
+  "scripts":{"dev":"concurrently \"npm run dev -w @matchforge/api\" \"npm run dev -w @matchforge/web\"","build":"npm run build -w @matchforge/api && npm run build -w @matchforge/web","typecheck":"npm run typecheck -w @matchforge/api && npm run typecheck -w @matchforge/web"},
+  "devDependencies":{"concurrently":"^9.1.2","typescript":"^5.7.3"}
+}
