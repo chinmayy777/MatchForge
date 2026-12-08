@@ -1,6 +1,6 @@
 import { pipeline } from '@huggingface/transformers';
 
-const MODEL = process.env.EMBEDDING_MODEL ?? 'onnx-community/all-MiniLM-L6-v2-ONNX';
+const MODEL = process.env.EMBEDDING_MODEL ?? 'Xenova/all-MiniLM-L6-v2';
 let extractor: any;
 
 async function getExtractor() {
