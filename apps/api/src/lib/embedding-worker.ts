@@ -16,9 +16,9 @@ async function processOne(): Promise<boolean> {
   if (claimError || !claimed) return false;
 
   const task = claimed as EmbeddingTask;
+  const table = task.record_type === 'job' ? 'jobs' : 'profiles';
   try {
     const vector = toPgVector(await generateEmbedding(task.text));
-    const table = task.record_type === 'job' ? 'jobs' : 'profiles';
     const { error } = await supabase.from(table).update({ embedding: vector, embedding_status: 'ready' }).eq('id', task.record_id);
     if (error) throw error;
     await supabase.from('embedding_tasks').update({ status: 'completed', locked_at: null, last_error: null }).eq('id', task.id);
